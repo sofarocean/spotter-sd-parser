@@ -25,6 +25,3 @@ dev = [
     "pytest-mock",
     "ruff>=0.17.1",
 ]
-
-[tool.ruff]
-line-length = 90
