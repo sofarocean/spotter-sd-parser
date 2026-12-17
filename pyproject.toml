@@ -15,9 +15,6 @@ dependencies = [
     "scipy",
 ]
 
-[project.scripts]
-spotter-sd-parser = "spotter_sd_parser:main"
-
 [dependency-groups]
 dev = [
     "pytest",
