@@ -1,6 +1,7 @@
 pytest
 pytest-cov
 pytest-mock
+ruff
 numpy
 pandas
 scipy
