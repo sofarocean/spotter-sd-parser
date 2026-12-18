@@ -1,4 +1,1 @@
 line-length = 90
-
-[lint]
-ignore = ["RUF"]
