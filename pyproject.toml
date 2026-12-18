@@ -1,6 +1,6 @@
 [project]
 name = "spotter-sd-parser"
-version = "2026.10.19.dev0"
+version = "2026.12.17.dev0"
 description = "An open-source tool for concatenating and parsing SD card data from Spotters."
 readme = "README.md"
 license = { file = "LICENSE" }
