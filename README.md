@@ -3,25 +3,25 @@ An open-source tool for concatenating and parsing SD card data from Spotters.
 
 # Purpose:
 
-For efficiency, Spotter stores wave spectra, mean location and 
-displacement data on the SD card across multiple files. In order to 
-access the data for post processing it is convenient to first 
-recombine each data type in a single file. 
+For efficiency, Spotter stores wave spectra, mean location and
+displacement data on the SD card across multiple files. In order to
+access the data for post processing it is convenient to first
+recombine each data type in a single file.
 
-This module contains functions to process Spotter output files containing 
-spectra, mean location and displacement information, and concatenate all 
+This module contains functions to process Spotter output files containing
+spectra, mean location and displacement information, and concatenate all
 files pertaining to a specific data type (e.g. displacements) into a single
-comma delimited (CSV) file. For example, all displacement information 
+comma delimited (CSV) file. For example, all displacement information
 (contained in `????_FLT.CSV`) is combined as:
 
-       (input)                                (output) 
+       (input)                                (output)
     0010_FLT.CSV  -|
     0011_FLT.CSV   |      running script
     0012_FLT.CSV   |           ==== >       displacement.CSV
     ............   |
     000N_FLT.CSV  -|
 
-and similarly for spectral ( `xxxx_SPC.CSV` => `Szz.csv`) and location 
+and similarly for spectral ( `xxxx_SPC.CSV` => `Szz.csv`) and location
 (`xxxx_LOC.CSV` => `location.csv`) files. Further, after all spectral files have
 been combined. Bulk parameters (significant wave height, peak period, etc.) are calculated from the spectral files,
 and stored seperately in `bulkparameters.csv`
@@ -31,11 +31,11 @@ NOTE: the original data files will remain unchanged.
 # Installation
 
 In order to use this script, python (version 3.11+) needs to be installed
-on the system (download at: www.python.org). In addition, for functionality 
+on the system (download at: www.python.org). In addition, for functionality
 the script requires that the following python modules:
 
         dependencies: pandas, numpy, scipy
-         
+
 The following are additional dependencies for the testing infrastructure, and only necessary if you plan to contribute to the repository: pytest, pytest-cov, and pytest-mock.
 These modules can be installed by invoking the python package manager
 (pip) from the command line. For instance, to install pandas you would
@@ -43,15 +43,15 @@ run the package manager from the command line as:
 
         pip3 install pandas
 
-and similarly for other missing dependencies. Or, you can install all dependencies using 
+and similarly for other missing dependencies. Or, you can install all dependencies using
 
         pip3 install -r requirements.txt
 
 # Usage
 
-The SD card parsing scripts can be called either from the command line or from within a python instance (either from the terminal or from an IDE, such as pycharm or VSCode). To run from the command line, open a terminal window, navigate to the directory which hosts the SD card parsing script, and run 
- 
-       python3 sd_file_parser.py 'path_to_SD_card_data'. 
+The SD card parsing scripts can be called either from the command line or from within a python instance (either from the terminal or from an IDE, such as pycharm or VSCode). To run from the command line, open a terminal window, navigate to the directory which hosts the SD card parsing script, and run
+
+       python3 sd_file_parser.py 'path_to_SD_card_data'.
 
 To run the SD card file parser from within a python instance in your terminal or from an IDE, you will need to import the module before running the primary function:
 
@@ -88,11 +88,11 @@ directory:
         location.csv      :: Average location (lowpass filtered instantaneous
                              location) in terms of latitude and longitude
                              (decimal degrees)
-        displacement.csv  :: Instantaneous displacement from mean location 
+        displacement.csv  :: Instantaneous displacement from mean location
                              along north, east and vertical directions(in meter)
         bulkparameters    :: Bulk wave parameters (Significant wave height, peak peariod, etc.)
 
-Data is stored as comma delimited file, where each new line corresponds to 
+Data is stored as comma delimited file, where each new line corresponds to
 a new datapoint in time, and the individual columns contain different data
 entries (time, latitude, longitude etc.).
 
@@ -105,14 +105,14 @@ subsequent line contains the wave spectrum calculated at the indicated time
                 |    |    |   |    |   |   |        |    |    |       |     |
                2017,12   ,20 ,0   ,6  ,1  ,300     ,30 , E(0), E(1) , E(2) , .... , E(nf-1)
 
-The first columns indicate the time (year, month etc.) and dof is the 
-degrees of freedom (dof) used to calculate the spectra. After 
-the degrees of freedom, each subsequent entry corresponds to the variance 
+The first columns indicate the time (year, month etc.) and dof is the
+degrees of freedom (dof) used to calculate the spectra. After
+the degrees of freedom, each subsequent entry corresponds to the variance
 density at the frequency indicated by the header line (E0 is the energy in
 the mean, E1 at the first frequency f1 etc). The Spotter records
 at an equidistant spectral resolution of df=0.009765625 and there are
 nf=128 spectral entries, given by f(j) = df * j (with 0<=j<128). Frequencies are
-in Hertz, and spectral entries are given in squared meters per Hz (m^2/Hz) or 
+in Hertz, and spectral entries are given in squared meters per Hz (m^2/Hz) or
 are dimensionless (for the directional moments a1,a2,b1,b2).
 
 The bulk parameter (bulkparameters.csv) file starts with a header line and subsequent lines contain the bulk
@@ -124,7 +124,7 @@ parameters calculated at the indicated time:
                 |    |    |   |    |   |   |        |     | ,   | , | , |  , |   , |  , |
                2017,12   ,20 ,0   ,6  ,1  ,300     ,30 , Hs , Tm01, Tp, Dir, PDir, Spr, PSpr
 
-For the definitions used to calculate the bulk parameters from the variance density spectra, 
+For the definitions used to calculate the bulk parameters from the variance density spectra,
 and a short description please refer to:
 https://content.sofarocean.com/hubfs/Spotter%20product%20documentation%20page/wave-parameter-definitions.pdf
 
@@ -145,7 +145,7 @@ We encourage a standard [GitHub flow](https://docs.github.com/en/get-started/qui
 
 # Testing
 
-We are (at the time of this writing) beginning to write and collect unit tests in tests/ 
+We are (at the time of this writing) beginning to write and collect unit tests in tests/
 
 You can use `pytest` for running tests with coverage:
 
