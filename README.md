@@ -31,22 +31,45 @@ NOTE: the original data files will remain unchanged.
 
 ## Installation
 
-In order to use this script, python (version 3.11+) needs to be installed
-on the system (download at: www.python.org). In addition, for functionality
-the script requires that the following python modules:
+This script requires Python and some Python packages in order to run. See `pyproject.toml`
+for the most up-to-date list of runtime and development (testing and formatting)
+dependencies.
 
-        dependencies: pandas, numpy, scipy
+- To install the package in a Python virtual environment, run
 
-The following are additional dependencies for the testing infrastructure, and only necessary if you plan to contribute to the repository: pytest, pytest-cov, and pytest-mock.
-These modules can be installed by invoking the python package manager
-(pip) from the command line. For instance, to install pandas you would
-run the package manager from the command line as:
+  `pip install .`
+  
+  from within the `spotter-sd-parser` source directory. Install with `pip -e` if doing
+  development.
 
-        pip3 install pandas
+- To install only dependencies into the environment, run
 
-and similarly for other missing dependencies. Or, you can install all dependencies using
+  `pip install --only-deps .`
 
-        pip3 install -r requirements.txt
+- Development (test and linting/formatting) dependencies can be installed with:
+
+  `pip install --group dev`
+  
+- To install the package as a command-line tool runnable from anywhere, look into
+  `uv tool` or `pipx`. These both basically do the following:
+  
+  - Create a Python virtual environment.
+  - Install the package and its dependencies in the virtual environment.
+  - Create a script in some directory in the user's `PATH` (e.g. `~/.local/bin` or
+    `%USERPROFILE%\.local\bin`) that runs the script using the virtual environment.
+
+- To add this tool as a dependency for another project, it can be added to the
+  `project.dependencies` section of that project's `pyproject.toml` file like this:
+  
+  ```toml
+  [project]
+  dependencies = {
+    "spotter-sd-parser @ git+https://github.com/sofarocean/spotter-sd-parser.git"
+  }
+  ```
+  
+  ...or simply copy `sd_file_parser.py` to that project and `pandas`, `numpy`, and `scipy`
+  to its dependencies.
 
 ## Usage
 
@@ -125,7 +148,7 @@ parameters calculated at the indicated time:
 
 For the definitions used to calculate the bulk parameters from the variance density spectra,
 and a short description please refer to:
-https://content.sofarocean.com/hubfs/Spotter%20product%20documentation%20page/wave-parameter-definitions.pdf
+<https://content.sofarocean.com/hubfs/Spotter%20product%20documentation%20page/wave-parameter-definitions.pdf>
 
 ## History of major updates
 
