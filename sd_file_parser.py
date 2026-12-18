@@ -39,8 +39,8 @@ def parse_spotter_files(
             "1.12.x and below)."
         )
         print(
-            "         If you need to parse legacy SST files, please use the parser in \n"
-            "         the legacy/ subdirectory."
+            "         If you need to parse legacy SST files, please use the parser in the"
+            " legacy/ subdirectory."
         )
         print("Press enter to confirm (or q to quit):")
         log_errors("Warned about skipping legacy SST parsing.")
