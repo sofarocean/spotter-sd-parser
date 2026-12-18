@@ -1,7 +1,8 @@
 # Spotter SD Card Data Parser
+
 An open-source tool for concatenating and parsing SD card data from Spotters.
 
-# Purpose:
+## Purpose
 
 For efficiency, Spotter stores wave spectra, mean location and
 displacement data on the SD card across multiple files. In order to
@@ -28,7 +29,7 @@ and stored seperately in `bulkparameters.csv`
 
 NOTE: the original data files will remain unchanged.
 
-# Installation
+## Installation
 
 In order to use this script, python (version 3.11+) needs to be installed
 on the system (download at: www.python.org). In addition, for functionality
@@ -47,7 +48,7 @@ and similarly for other missing dependencies. Or, you can install all dependenci
 
         pip3 install -r requirements.txt
 
-# Usage
+## Usage
 
 The SD card parsing scripts can be called either from the command line or from within a python instance (either from the terminal or from an IDE, such as pycharm or VSCode). To run from the command line, open a terminal window, navigate to the directory which hosts the SD card parsing script, and run
 
@@ -58,7 +59,6 @@ To run the SD card file parser from within a python instance in your terminal or
       from sd_file_parser import parse_spotter_files
       output_dir = parse_spotter_files('path_to_SD_card_data')
 
-
 ## Optional arguments
 
 The SD file parsing script only requires the path to the directory containing the raw SD card files. However, there are several optional input arguments:
@@ -67,8 +67,7 @@ The SD file parsing script only requires the path to the directory containing th
         --format: Output file format -- CSV, numpy, or matlab (default: CSV)
         --spectra: Spectra to process (e.g., Szz, all, or list) (default: all)
 
-
-# Output
+## Output
 
 After completion, the following files will have been created in the working
 directory:
@@ -128,8 +127,7 @@ For the definitions used to calculate the bulk parameters from the variance dens
 and a short description please refer to:
 https://content.sofarocean.com/hubfs/Spotter%20product%20documentation%20page/wave-parameter-definitions.pdf
 
-
-# History of major updates
+## History of major updates
 
     Author   | Date      | Firmware Version | Script updates
     -----------------------------------------------------------------------
@@ -139,11 +137,11 @@ https://content.sofarocean.com/hubfs/Spotter%20product%20documentation%20page/wa
     P.B.Smit | Oct, 2019 | 1.8.0            | SST Spotter update
     various  | Dec, 2021 | 1.8.0+, 2.0.0+   | Spotter v3 update
 
-# Contributing
+## Contributing
 
 We encourage a standard [GitHub flow](https://docs.github.com/en/get-started/quickstart/github-flow):  please create a branch, and submit a pull request when ready.  Thanks in advance.
 
-# Testing
+## Testing
 
 We are (at the time of this writing) beginning to write and collect unit tests in tests/
 
@@ -151,6 +149,6 @@ You can use `pytest` for running tests with coverage:
 
 `% pytest --cov=spotter_sd_parser tests/`
 
-# License
+## License
 
 Apache 2.0.  See [LICENSE](../main/LICENSE)
